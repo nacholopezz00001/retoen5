@@ -1,0 +1,63 @@
+name: Publicar en Instagram
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"   # mira cada 20 min si ya toca; la hora la decide publicar.py
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "Qué hacer"
+        type: choice
+        options: [automatico, reel, carrusel]
+        default: automatico
+
+permissions:
+  contents: write           # para guardar estado.json y publicados*.txt
+
+concurrency: publicar
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          case "${{ inputs.tipo }}" in
+            reel)     python publicar.py --reel ;;
+            carrusel) python publicar.py --carrusel ;;
+            *)        python publicar.py ;;
+          esac
+
+      - name: Guardar el token renovado
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -f .token_nuevo ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < .token_nuevo && echo "Secret IG_TOKEN actualizado."
+            else
+              echo "::warning::Falta el secret GH_PAT: el token de Instagram no se guarda y caducará."
+            fi
+            rm .token_nuevo
+          fi
+
+      - name: Apuntar lo publicado
+        if: always()
+        run: |
+          git config user.name "publicador"
+          git config user.email "publicador@users.noreply.github.com"
+          touch publicados.txt publicados_reels.txt
+          git add publicados.txt publicados_reels.txt
+          [ -f estado.json ] && git add estado.json
+          [ -f token_renovado.txt ] && git add token_renovado.txt
+          git diff --cached --quiet || (git commit -m "Publicado" && git pull --rebase && git push)

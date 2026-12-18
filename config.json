@@ -1,0 +1,16 @@
+{
+  "primer_id_automatico": "01",
+  "reels_primer_id": "01",
+  "reels_ultimo_id": "99",
+  "musica_tendencia": false,
+  "programacion": {
+    "empezar": "2026-12-20T13:07",
+    "patron": "R",
+    "hueco_min_horas": 20,
+    "hueco_max_horas": 26,
+    "dia_empieza": "12:00",
+    "dia_acaba": "22:30"
+  },
+  "version_api": "v22.0",
+  "rama": "main"
+}
