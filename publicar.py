@@ -91,6 +91,21 @@ def buscar_cuenta():
         paginas = llamar("GET", "me/accounts", fields="instagram_business_account").get("data", [])
         ids = [p["instagram_business_account"]["id"] for p in paginas if "instagram_business_account" in p]
         if not ids:
+            # sin permiso de páginas: el propio token dice a qué cuentas de Instagram da acceso
+            info = llamar("GET", "debug_token", input_token=os.environ["IG_TOKEN"]).get("data", {})
+            for alcance in info.get("granular_scopes", []):
+                if alcance.get("scope") in ("instagram_content_publish", "instagram_basic"):
+                    ids += [i for i in alcance.get("target_ids", []) if i not in ids]
+            if ids:
+                print(f"Cuentas de Instagram a las que da acceso el token: {', '.join(ids)}")
+            for i in ids:  # si hay varias, la del usuario de config.json
+                try:
+                    if llamar("GET", i, fields="username").get("username") == CFG.get("usuario"):
+                        ids = [i]
+                        break
+                except SystemExit:
+                    pass
+        if not ids:
             yo = llamar("GET", "me", fields="name").get("name")
             permisos = [p["permission"] for p in llamar("GET", "me/permissions").get("data", [])
                         if p.get("status") == "granted"]
