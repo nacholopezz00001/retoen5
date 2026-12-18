@@ -31,6 +31,25 @@ CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 if os.environ.get("IG_TOKEN"):
     os.environ["IG_TOKEN"] = os.environ["IG_TOKEN"].strip().strip('"').strip("'").strip()
 TOKEN_IG = os.environ.get("IG_TOKEN", "").startswith("IG")
+
+
+def _token_va_por_instagram():
+    """Las apps nuevas de Meta («inicio de sesión unificado») dan tokens EAA... que funcionan
+    contra graph.instagram.com. Se prueba con una llamada de solo lectura."""
+    tok = os.environ.get("IG_TOKEN", "")
+    if not tok.startswith("EAA"):
+        return False
+    url = f"https://graph.instagram.com/{CFG['version_api']}/me?" + urllib.parse.urlencode(
+        {"fields": "user_id,username", "access_token": tok})
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return bool(json.loads(r.read()).get("user_id"))
+    except Exception:
+        return False
+
+
+if _token_va_por_instagram():
+    TOKEN_IG = True
 API = f"https://graph.{'instagram' if TOKEN_IG else 'facebook'}.com/{CFG['version_api']}"
 REGISTRO = BASE / "publicados.txt"
 
@@ -72,7 +91,12 @@ def buscar_cuenta():
         paginas = llamar("GET", "me/accounts", fields="instagram_business_account").get("data", [])
         ids = [p["instagram_business_account"]["id"] for p in paginas if "instagram_business_account" in p]
         if not ids:
-            sys.exit("No encuentro la cuenta de Instagram: guarda su id en el secret IG_USER_ID.")
+            yo = llamar("GET", "me", fields="name").get("name")
+            permisos = [p["permission"] for p in llamar("GET", "me/permissions").get("data", [])
+                        if p.get("status") == "granted"]
+            sys.exit(f"No encuentro la cuenta de Instagram. El token es de Facebook ({yo}), con permisos: "
+                     f"{', '.join(permisos) or 'ninguno'}; y no hay ninguna página de Facebook con una "
+                     "cuenta de Instagram vinculada.")
         cuenta = ids[0]
     nombre = llamar("GET", cuenta, fields="username").get("username")
     print(f"Cuenta: @{nombre} ({cuenta})")
@@ -262,7 +286,8 @@ def comprobar():
         sys.exit("Falta el secret IG_TOKEN en este repositorio.")
     tok = os.environ["IG_TOKEN"]
     # solo las 3 primeras letras (inofensivo): IGA = token de Instagram, EAA = de Facebook
-    print(f"El token empieza por «{tok[:3]}» y tiene {len(tok)} caracteres.")
+    print(f"El token empieza por «{tok[:3]}» y tiene {len(tok)} caracteres; "
+          f"se usa la API de {'Instagram' if TOKEN_IG else 'Facebook'}.")
     if not TOKEN_IG and not tok.startswith("EAA"):
         sys.exit("Eso no parece un token de acceso de Instagram (debería empezar por IG). "
                  "Vuelve a copiarlo de «Generar token» en Meta y pégalo otra vez en el secret IG_TOKEN.")
