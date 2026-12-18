@@ -27,6 +27,9 @@ BASE = Path(__file__).parent
 CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
 # Token de "inicio de sesión con Instagram" (empieza por IG) -> graph.instagram.com
 # Token de usuario del sistema de Meta (empieza por EAA, no caduca) -> graph.facebook.com
+# el token se limpia de espacios, saltos de línea y comillas que se cuelan al pegarlo en GitHub
+if os.environ.get("IG_TOKEN"):
+    os.environ["IG_TOKEN"] = os.environ["IG_TOKEN"].strip().strip('"').strip("'").strip()
 TOKEN_IG = os.environ.get("IG_TOKEN", "").startswith("IG")
 API = f"https://graph.{'instagram' if TOKEN_IG else 'facebook'}.com/{CFG['version_api']}"
 REGISTRO = BASE / "publicados.txt"
@@ -257,6 +260,12 @@ def comprobar():
     """Prueba el token sin publicar nada: falla (en rojo) si falta o si no es de la cuenta correcta."""
     if not os.environ.get("IG_TOKEN"):
         sys.exit("Falta el secret IG_TOKEN en este repositorio.")
+    tok = os.environ["IG_TOKEN"]
+    # solo las 3 primeras letras (inofensivo): IGA = token de Instagram, EAA = de Facebook
+    print(f"El token empieza por «{tok[:3]}» y tiene {len(tok)} caracteres.")
+    if not TOKEN_IG and not tok.startswith("EAA"):
+        sys.exit("Eso no parece un token de acceso de Instagram (debería empezar por IG). "
+                 "Vuelve a copiarlo de «Generar token» en Meta y pégalo otra vez en el secret IG_TOKEN.")
     cuenta = buscar_cuenta()
     nombre = llamar("GET", cuenta, fields="username").get("username")
     if CFG.get("usuario") and nombre != CFG["usuario"]:
