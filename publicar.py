@@ -253,8 +253,22 @@ def renovar_token():
         print("Token renovado (caduca dentro de 60 días).")
 
 
+def comprobar():
+    """Prueba el token sin publicar nada: falla (en rojo) si falta o si no es de la cuenta correcta."""
+    if not os.environ.get("IG_TOKEN"):
+        sys.exit("Falta el secret IG_TOKEN en este repositorio.")
+    cuenta = buscar_cuenta()
+    nombre = llamar("GET", cuenta, fields="username").get("username")
+    if CFG.get("usuario") and nombre != CFG["usuario"]:
+        sys.exit(f"El token es de @{nombre}, no de @{CFG['usuario']}.")
+    print(f"Token correcto: publica en @{nombre}.")
+
+
 def main():
     simular = "--simular" in sys.argv
+    if "--comprobar" in sys.argv:
+        comprobar()
+        return
     if "--reel" in sys.argv:
         publicar_reel(simular)
     elif "--carrusel" in sys.argv:

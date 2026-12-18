@@ -8,7 +8,7 @@ on:
       tipo:
         description: "Qué hacer"
         type: choice
-        options: [automatico, reel, carrusel]
+        options: [automatico, comprobar, reel]
         default: automatico
 
 permissions:
@@ -32,6 +32,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           case "${{ inputs.tipo }}" in
+            comprobar) python publicar.py --comprobar ;;
             reel)     python publicar.py --reel ;;
             carrusel) python publicar.py --carrusel ;;
             *)        python publicar.py ;;
