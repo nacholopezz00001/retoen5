@@ -88,11 +88,25 @@ def buscar_cuenta():
     elif TOKEN_IG:
         cuenta = llamar("GET", "me", fields="user_id")["user_id"]
     else:
+        # tokens del «inicio de sesión unificado»: el propio token ES la cuenta de Instagram
+        try:
+            yo = llamar("GET", "me", fields="id,username,name")
+            print(f"El token responde como: {yo}")
+            if yo.get("username"):
+                cuenta = yo["id"]
+                print(f"Cuenta: @{yo['username']} ({cuenta})")
+                return cuenta
+        except SystemExit as e:
+            print(f"Aviso: {e}")
         paginas = llamar("GET", "me/accounts", fields="instagram_business_account").get("data", [])
         ids = [p["instagram_business_account"]["id"] for p in paginas if "instagram_business_account" in p]
         if not ids:
             # sin permiso de páginas: el propio token dice a qué cuentas de Instagram da acceso
-            info = llamar("GET", "debug_token", input_token=os.environ["IG_TOKEN"]).get("data", {})
+            try:
+                info = llamar("GET", "debug_token", input_token=os.environ["IG_TOKEN"]).get("data", {})
+            except SystemExit as e:
+                print(f"Aviso: {e}")
+                info = {}
             for alcance in info.get("granular_scopes", []):
                 if alcance.get("scope") in ("instagram_content_publish", "instagram_basic"):
                     ids += [i for i in alcance.get("target_ids", []) if i not in ids]
