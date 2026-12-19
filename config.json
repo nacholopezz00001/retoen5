@@ -6,12 +6,19 @@
   "programacion": {
     "empezar": "2026-12-18T10:50",
     "patron": "R",
-    "hueco_min_horas": 20,
-    "hueco_max_horas": 26,
+    "hueco_min_horas": 5,
+    "hueco_max_horas": 8,
     "dia_empieza": "12:00",
     "dia_acaba": "22:30"
   },
   "version_api": "v22.0",
   "rama": "main",
-  "usuario": "reto_en5"
+  "usuario": "reto_en5",
+  "primer_comentario": [
+    "Yo me quedé en el nivel 2 😅 ¿y tú?",
+    "El nivel 3 me ha roto 💀 ¿Cuántos encontraste?",
+    "Sé sincero: ¿1, 2 o 3? 👀",
+    "Si llegaste al 3 sin trampas, eres una máquina 🔥",
+    "Etiqueta a quien crees que no pasa del nivel 1 😂"
+  ]
 }

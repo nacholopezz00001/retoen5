@@ -201,7 +201,22 @@ def publicar_reel(simular):
     print(f"Reel publicado. Id: {pub['id']}")
     with registro.open("a", encoding="utf-8") as f:
         f.write(video.stem + "\n")
+    primer_comentario(pub["id"], video.stem)
     return True
+
+
+def primer_comentario(media_id, ident):
+    """Deja el primer comentario: los comentarios atraen comentarios. Si falla (falta el permiso
+    instagram_manage_comments), solo avisa: el reel ya está publicado."""
+    frases = CFG.get("primer_comentario") or []
+    if not frases:
+        return
+    texto = frases[sum(map(ord, ident)) % len(frases)]
+    try:
+        llamar("POST", f"{media_id}/comments", message=texto)
+        print(f"Comentario puesto: {texto}")
+    except SystemExit as e:
+        print(f"::warning::No se pudo comentar ({e}). Falta el permiso instagram_manage_comments en el token.")
 
 
 def publicar_carrusel(simular):
