@@ -1,0 +1,22 @@
+{
+ "generado": "2026-12-19 06:47 UTC",
+ "perfil": {
+  "id": "17841477632898661",
+  "followers_count": 1,
+  "media_count": 1,
+  "username": "reto_en5"
+ },
+ "error_perfil": null,
+ "error_medias": null,
+ "publicaciones": [
+  {
+   "fecha": "2026-12-18T09:56:52+0000",
+   "tipo": "reel",
+   "texto": "Reto #1 👀 ¿Cuántos encontraste en 5 segundos?",
+   "enlace": "https://www.instagram.com/reel/DhFe2Gvt3_y/",
+   "me_gusta": 31,
+   "comentarios": 0,
+   "aviso": "views: (#10) Application does not have permission for this action"
+  }
+ ]
+}
