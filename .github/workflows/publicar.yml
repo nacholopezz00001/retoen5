@@ -39,6 +39,18 @@ jobs:
             *)        python publicar.py ;;
           esac
 
+      - name: Estadísticas diarias
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          # una vez al día, en la primera comprobación después de las 7:00 (hora de España)
+          hoy=$(TZ=Europe/Madrid date +%F); hora=$(TZ=Europe/Madrid date +%H)
+          ultimo=$(python -c "import json;print(json.load(open('estadisticas.json'))['generado'][:10])" 2>/dev/null || echo "")
+          if [ "$hora" -ge 7 ] && [ "$ultimo" != "$hoy" ]; then python estadisticas.py; fi
+
       - name: Guardar el token renovado
         if: always()
         env:
