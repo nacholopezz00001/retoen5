@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19 06:51 UTC",
+ "generado": "2026-12-19 07:01 UTC",
  "perfil": {
   "id": "17841477632898661",
   "followers_count": 1,
@@ -16,7 +16,16 @@
    "enlace": "https://www.instagram.com/reel/DhFe2Gvt3_y/",
    "me_gusta": 32,
    "comentarios": 0,
-   "aviso": "views: (#10) Application does not have permission for this action"
+   "views": 1307,
+   "reach": 1048,
+   "likes": 32,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 33,
+   "ig_reels_avg_watch_time": 14093,
+   "ig_reels_video_view_total_time": 15206906,
+   "aviso": null
   }
  ]
 }
