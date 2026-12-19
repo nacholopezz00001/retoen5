@@ -8,7 +8,7 @@ on:
       tipo:
         description: "Qué hacer"
         type: choice
-        options: [automatico, comprobar, reel]
+        options: [automatico, comprobar, reel, estadisticas]
         default: automatico
 
 permissions:
@@ -32,6 +32,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           case "${{ inputs.tipo }}" in
+            estadisticas) python estadisticas.py ;;
             comprobar) python publicar.py --comprobar ;;
             reel)     python publicar.py --reel ;;
             carrusel) python publicar.py --carrusel ;;
@@ -61,4 +62,5 @@ jobs:
           git add publicados.txt publicados_reels.txt
           [ -f estado.json ] && git add estado.json
           [ -f token_renovado.txt ] && git add token_renovado.txt
+          for f in estadisticas.md estadisticas.json; do if [ -f $f ]; then git add $f; fi; done
           git diff --cached --quiet || (git commit -m "Publicado" && git pull --rebase && git push)
