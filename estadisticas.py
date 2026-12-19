@@ -52,6 +52,19 @@ def metricas(media_id, nombres):
     return salida, None
 
 
+def diagnostico_token():
+    """Qué tipo de token es y qué permisos tiene (sin mostrar el token: solo sus 3 primeras letras)."""
+    tok = os.environ["IG_TOKEN"]
+    tipo = "Instagram (inicio de sesión con Instagram)" if tok.startswith("IG") else "Facebook"
+    texto = f"Token: tipo {tipo}, empieza por «{tok[:3]}»."
+    if not tok.startswith("IG"):
+        yo, _ = pedir("me", fields="name")
+        permisos, _ = pedir("me/permissions")
+        concedidos = [p["permission"] for p in (permisos or {}).get("data", []) if p.get("status") == "granted"]
+        texto += f" Es de: {(yo or {}).get('name')}. Permisos: {', '.join(concedidos) or 'no se pueden leer'}."
+    return texto
+
+
 def main():
     cuenta = publicar.buscar_cuenta()
     perfil, error = pedir(cuenta, fields="username,followers_count,media_count")
@@ -72,7 +85,7 @@ def main():
     with open("estadisticas.json", "w", encoding="utf-8") as f:
         json.dump(informe, f, ensure_ascii=False, indent=1)
 
-    lineas = [f"# Estadísticas — {ahora}", ""]
+    lineas = [f"# Estadísticas — {ahora}", "", diagnostico_token(), ""]
     if perfil:
         lineas.append(f"@{perfil.get('username')}: {perfil.get('followers_count')} seguidores, "
                       f"{perfil.get('media_count')} publicaciones")
