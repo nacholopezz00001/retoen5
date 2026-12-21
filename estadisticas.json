@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-21 11:56 UTC",
+ "generado": "2026-12-21 13:40 UTC",
  "perfil": {
   "id": "17841477632898661",
   "followers_count": 1,
-  "media_count": 3,
+  "media_count": 4,
   "username": "reto_en5"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-21T12:39:34+0000",
+   "tipo": "reel",
+   "texto": "Reto #4 👀 ¿Cuántos encontraste en 5 segundos?",
+   "enlace": "https://www.instagram.com/reel/DhNf2cZwLgt/",
+   "me_gusta": 0,
+   "comentarios": 1,
+   "views": 104,
+   "reach": 73,
+   "likes": 0,
+   "comments": 1,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 1,
+   "ig_reels_avg_watch_time": 8517,
+   "ig_reels_video_view_total_time": 630261,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-19T16:59:52+0000",
    "tipo": "reel",
