@@ -127,8 +127,14 @@ def buscar_cuenta():
                      f"{', '.join(permisos) or 'ninguno'}; y no hay ninguna página de Facebook con una "
                      "cuenta de Instagram vinculada.")
         cuenta = ids[0]
+        for i in ids:  # el token puede ver varias cuentas: la de config.json, nunca la primera a ciegas
+            if llamar("GET", i, fields="username").get("username") == CFG.get("usuario"):
+                cuenta = i
+                break
     nombre = llamar("GET", cuenta, fields="username").get("username")
     print(f"Cuenta: @{nombre} ({cuenta})")
+    if CFG.get("usuario") and nombre != CFG["usuario"]:
+        sys.exit(f"PARADO: iba a publicar en @{nombre}, pero esta cuenta es @{CFG['usuario']}.")
     return cuenta
 
 
