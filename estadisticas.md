@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-24 06:22 UTC
+# Estadísticas — 2026-12-24 07:44 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: Nacho Lopez Zafra. Permisos: pages_show_list, business_management, instagram_basic, instagram_manage_comments, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
