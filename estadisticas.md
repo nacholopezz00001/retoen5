@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-26 21:49 UTC
+# Estadísticas — 2026-12-26 22:47 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: Nacho Lopez Zafra. Permisos: pages_show_list, business_management, instagram_basic, instagram_manage_comments, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,7 +6,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: Nacho Lopez Zafra. Permisos: p
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-26 20:03 | reel | Reto #15 👀 ¿Cuántos encontraste en 5 segundos? | 142 | 119 | 2 | 1 | 0 | 0 | 11.0 |
+| 2026-12-26 20:03 | reel | Reto #15 👀 ¿Cuántos encontraste en 5 segundos? | 148 | 120 | 2 | 1 | 0 | 0 | 11.2 |
 | 2026-12-26 12:35 | reel | Reto #14 👀 ¿Cuántos encontraste en 5 segundos? | 126 | 114 | 1 | 1 | 0 | 0 | 8.8 |
 | 2026-12-25 19:21 | reel | Reto #13 👀 ¿Cuántos encontraste en 5 segundos? | 122 | 109 | 1 | 1 | 0 | 0 | 9.6 |
 | 2026-12-25 12:41 | reel | Reto #12 👀 ¿Cuántos encontraste en 5 segundos? | 124 | 111 | 0 | 1 | 0 | 0 | 11.5 |
