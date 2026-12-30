@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-29 23:05 UTC
+# Estadísticas — 2026-12-30 00:24 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: Nacho Lopez Zafra. Permisos: pages_show_list, business_management, instagram_basic, instagram_manage_comments, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,7 +6,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: Nacho Lopez Zafra. Permisos: p
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-29 17:34 | reel | Reto #21 👀 ¿Cuántos encontraste en 5 segundos? | 119 | 102 | 0 | 1 | 0 | 0 | 10.1 |
+| 2026-12-29 17:34 | reel | Reto #21 👀 ¿Cuántos encontraste en 5 segundos? | 119 | 103 | 0 | 1 | 0 | 0 | 10.1 |
 | 2026-12-29 11:24 | reel | Reto #20 👀 ¿Cuántos encontraste en 5 segundos? | 127 | 107 | 5 | 1 | 0 | 0 | 11.8 |
 | 2026-12-28 18:22 | reel | Reto #19 👀 ¿Cuántos encontraste en 5 segundos? | 132 | 111 | 2 | 1 | 0 | 0 | 11.9 |
 | 2026-12-28 11:26 | reel | Reto #18 👀 ¿Cuántos encontraste en 5 segundos? | 121 | 106 | 4 | 1 | 0 | 0 | 7.2 |
@@ -15,7 +15,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: Nacho Lopez Zafra. Permisos: p
 | 2026-12-26 20:03 | reel | Reto #15 👀 ¿Cuántos encontraste en 5 segundos? | 152 | 123 | 2 | 1 | 0 | 0 | 11.2 |
 | 2026-12-26 12:35 | reel | Reto #14 👀 ¿Cuántos encontraste en 5 segundos? | 126 | 115 | 1 | 1 | 0 | 0 | 8.8 |
 | 2026-12-25 19:21 | reel | Reto #13 👀 ¿Cuántos encontraste en 5 segundos? | 125 | 110 | 1 | 1 | 0 | 0 | 9.8 |
-| 2026-12-25 12:41 | reel | Reto #12 👀 ¿Cuántos encontraste en 5 segundos? | 124 | 111 | 0 | 1 | 0 | 0 | 11.5 |
+| 2026-12-25 12:41 | reel | Reto #12 👀 ¿Cuántos encontraste en 5 segundos? | 125 | 111 | 0 | 1 | 0 | 0 | 11.5 |
 | 2026-12-24 19:22 | reel | Reto #11 👀 ¿Cuántos encontraste en 5 segundos? | 142 | 122 | 8 | 1 | 0 | 1 | 11.7 |
 | 2026-12-24 12:16 | reel | Reto #10 👀 ¿Cuántos encontraste en 5 segundos? | 129 | 111 | 2 | 1 | 0 | 0 | 9.4 |
 | 2026-12-23 18:16 | reel | Reto #9 👀 ¿Cuántos encontraste en 5 segundos? | 128 | 115 | 2 | 1 | 0 | 0 | 10.3 |
